@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Бренд-токены Ясно (AI-зрелость) ──────────────────────────────────
+   Одна семья с Growth OS, CRM-стратегией и Growth-стратегией: тёплая бумага +
+   синий-герой + clay (трение/узкое место) + care (зелёный готовности). Своя
+   сигнатура — восходящая ЛЕСТНИЦА уровней (а не воронка/змейка/маховик).
+   НЕ дефолтный кремовый-serif AI-look.                                    */
+:root {
+  --paper: #f5f0e8; /* тёплый off-white фон */
+  --surface: #ece4d6; /* тёплая карточка/секция */
+  --surface-2: #e4daccf2; /* вложенная поверхность / hover */
+  --ink: #15161a; /* основной текст */
+  --ink-soft: #4a4a52; /* вторичный текст */
+  --blue: #2f6bff; /* ГЕРОЙ-акцент — зрелость, агентность */
+  --blue-deep: #1e3fa8; /* синий для текста на светлом — контраст AA */
+  --clay: #c9745a; /* узкое место / ловушка / трение, СКУПО */
+  --clay-deep: #9e4a32; /* clay для текста на светлом — контраст AA */
+  --care: #6ba98c; /* «готовность» зелёный — критерий перехода, СКУПО */
+  --care-deep: #2f6e52; /* care для текста на светлом — контраст AA */
+  --line: rgba(21, 22, 26, 0.1); /* хайрлайн-разделители */
+
+  /* Ramp зрелости — одна синяя интенсивность, не новая палитра. Чем выше
+     уровень, тем плотнее заливка: «зрелость = насыщенность». L1–L3 — светлые
+     тинты (тёмный текст); L4–L5 — сплошные тёмно-синие, чтобы белый текст на
+     них проходил контраст AA (≈5.3:1 и ≈9:1).                              */
+  --lv-0: rgba(21, 22, 26, 0.06); /* L0 — ИИ нет, нейтральный */
+  --lv-1: rgba(47, 107, 255, 0.16);
+  --lv-2: rgba(47, 107, 255, 0.3);
+  --lv-3: rgba(47, 107, 255, 0.48);
+  --lv-4: #3a63d4; /* сплошной — белый текст AA */
+  --lv-5: #1e3fa8; /* = blue-deep, сплошной — белый текст AA */
+
+  /* Свечения-токены героя — альфа бренд-цветов, не inline-литералы */
+  --glow-trust: rgba(47, 107, 255, 0.14); /* --blue @ 14% */
+  --glow-outcome: rgba(107, 169, 140, 0.08); /* --care @ 8% */
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: theme('fontFamily.sans');
+    font-feature-settings: 'cv01', 'cv03', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(47, 107, 255, 0.18);
+    color: var(--ink);
+  }
+
+  /* Видимый keyboard-focus на всём интерактивном */
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: theme('fontFamily.display');
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Mono eyebrow-лейбл: 04 · МАТРИЦА. Единая шкала: base / sm / xs. */
+  .eyebrow,
+  .eyebrow-sm,
+  .eyebrow-xs {
+    font-family: theme('fontFamily.mono');
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+  }
+  .eyebrow-sm {
+    font-size: 0.6rem;
+  }
+  .eyebrow-xs {
+    font-size: 0.56rem;
+  }
+
+  /* Моноширинные данные: уровни Ln, слои агентности, метрики */
+  .data-mono {
+    font-family: theme('fontFamily.mono');
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: theme('maxWidth.shell');
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 56px);
+  }
+
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: var(--line);
+  }
+
+  /* Базовая карточка-поверхность */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: theme('borderRadius.card');
+    box-shadow: theme('boxShadow.card');
+  }
+
+  /* Mono-чип для лейблов / тегов / триггеров */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: theme('fontFamily.mono');
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.34em 0.66em;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+}
+
+/* Тонкая бумажная зернистость фона — характер, не декор. Очень скупо. */
+.paper-grain {
+  background-image: radial-gradient(rgba(21, 22, 26, 0.022) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
